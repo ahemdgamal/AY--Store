@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Gamal Store - تسجيل الدخول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --error: #e74c3c;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-name {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Form Container */
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+        
+        .form-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-header h2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-tabs {
+            display: flex;
+            background: var(--dark);
+        }
+        
+        .form-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .form-tab.active {
+            background: var(--secondary);
+        }
+        
+        .form-content {
+            padding: 2rem;
+        }
+        
+        .form {
+            display: none;
+        }
+        
+        .form.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .form-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .form-footer a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .message {
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .message.success {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .access-denied {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            margin-top: 100px;
+        }
+        
+        .access-denied h2 {
+            color: var(--error);
+            margin-bottom: 1rem;
+        }
+        
+        .access-denied p {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Store Styles */
+        .store-container {
+            display: none;
+            padding: 2rem 0;
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1200x400');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Page Styles */
+        .page-container {
+            display: none;
+            padding: 2rem 0;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 80px;
+            min-height: 70vh;
+        }
+        
+        .page-header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        
+        .page-content {
+            padding: 2rem;
+        }
+        
+        .about-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .about-content h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-info i {
+            margin-left: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        
+        .category-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .contact-info-footer {
+            margin-top: 1rem;
+        }
+        
+        .contact-info-footer p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info-footer i {
+            margin-left: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.75rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .form-container {
+                margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Ahmed <span>Gamal</span> Store</div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="home-link">الرئيسية</a></li>
+                    <li><a href="#" id="products-link">المنتجات</a></li>
+                    <li><a href="#" id="about-link">من نحن</a></li>
+                    <li><a href="#" id="contact-link">اتصل بنا</a></li>
+                    <li id="auth-nav-item">
+                        <a href="#" id="login-link">تسجيل الدخول</a>
+                        <div class="user-info" id="user-info" style="display: none;">
+                            <span class="user-name" id="user-name"></span>
+                            <button class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Access Denied Message -->
+    <div class="access-denied" id="access-denied">
+        <h2>يجب تسجيل الدخول أولاً</h2>
+        <p>للوصول إلى متجر أحمد جمال، يجب عليك تسجيل الدخول أو إنشاء حساب جديد.</p>
+        <button class="btn" id="go-to-login">الذهاب إلى تسجيل الدخول</button>
+    </div>
+
+    <!-- Form Container -->
+    <div class="form-container" id="auth-section">
+        <div class="form-header">
+            <h2>مرحباً بك في متجر أحمد جمال</h2>
+            <p>سجل الدخول للوصول إلى حسابك</p>
+        </div>
+        
+        <div class="form-tabs">
+            <div class="form-tab active" data-tab="login">تسجيل الدخول</div>
+            <div class="form-tab" data-tab="register">إنشاء حساب</div>
+        </div>
+        
+        <div class="form-content">
+            <!-- Login Form -->
+            <div class="form active" id="login-form">
+                <div class="message error" id="login-error"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">البريد الإلكتروني</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">كلمة المرور</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn">تسجيل الدخول</button>
+                </form>
+                <div class="form-footer">
+                    <a href="#" id="forgot-password-link">نسيت كلمة المرور؟</a>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="form" id="register-form">
+                <div class="message error" id="register-error"></div>
+                <div class="message success" id="register-success"></div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="register-name">الاسم الكامل</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">البريد الإلكتروني</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">كلمة المرور</label>
+                        <input type="password" id="register-password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">تأكيد كلمة المرور</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">إنشاء حساب</button>
+                </form>
+            </div>
+            
+            <!-- Forgot Password Form -->
+            <div class="form" id="forgot-password-form">
+                <div class="message error" id="forgot-error"></div>
+                <div class="message success" id="forgot-success"></div>
+                <form id="forgotPasswordForm">
+                    <div class="form-group">
+                        <label for="forgot-email">البريد الإلكتروني</label>
+                        <input type="email" id="forgot-email" required>
+                    </div>
+                    <button type="submit" class="btn">إرسال رابط الاستعادة</button>
+                </form>
+                <div class="form-footer">
+                    <a href="#" id="back-to-login">العودة لتسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Content -->
+    <div class="container store-container" id="store-section">
+        <div class="hero">
+            <h1>مرحبا بكم في متجر أحمد جمال</h1>
+            <p>اكتشف أحدث المنتجات بأفضل الأسعار مع خدمة توصيل سريعة وآمنة</p>
+        </div>
+
+        <div class="categories">
+            <div class="category" data-category="electronics">إلكترونيات</div>
+            <div class="category" data-category="clothing">ملابس</div>
+            <div class="category" data-category="home">منزلية</div>
+            <div class="category" data-category="sports">رياضية</div>
+            <div class="category" data-category="games">ألعاب</div>
+        </div>
+
+        <div class="products">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/250" alt="هاتف ذكي">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">هاتف ذكي - أحدث موديل</h3>
+                    <div class="product-price">3,499 ج.م</div>
+                    <p class="product-description">هاتف ذكي بشاشة 6.7 بوصة، كاميرا رباعية، ذاكرة 128 جيجابايت</p>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/250" alt="لابتوب">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">لابتوب للألعاب</h3>
+                    <div class="product-price">15,999 ج.م</div>
+                    <p class="product-description">لابتوب للألعاب بمعالج i7، كارت شاشة RTX 3060، ذاكرة 16 جيجابايت</p>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/250" alt="سماعات">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سماعات لاسلكية</h3>
+                    <div class="product-price">899 ج.م</div>
+                    <p class="product-description">سماعات لاسلكية بتقنية إلغاء الضوضاء، بطارية تعمل لمدة 20 ساعة</p>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/250" alt="ساعة ذكية">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">ساعة ذكية</h3>
+                    <div class="product-price">1,299 ج.م</div>
+                    <p class="product-description">ساعة ذكية بتقنيات تتبع اللياقة البدنية، مقاومة للماء، شاشة AMOLED</p>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div class="container page-container" id="about-page">
+        <div class="page-header">
+            <h1>من نحن</h1>
+        </div>
+        <div class="page-content">
+            <div class="about-content">
+                <h2>معلومات عن منشئ الموقع</h2>
+                <div class="contact-info">
+                    <p><strong>الاسم:</strong> Ahmed Gamal</p>
+                    <p><strong>البريد الإلكتروني:</strong> ahemdgamal95@gmail.com</p>
+                    <p><strong>رقم التواصل / الواتساب:</strong> 01554547362</p>
+                </div>
+                <p><strong>Website designer Supported by Ahmed Gamal</strong></p>
+                <p>I hope you enjoy the site</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="container page-container" id="contact-page">
+        <div class="page-header">
+            <h1>اتصل بنا</h1>
+        </div>
+        <div class="page-content">
+            <div class="about-content">
+                <h2>تواصل معنا عبر الواتساب</h2>
+                <p>يمكنك التواصل معنا مباشرة عبر تطبيق الواتساب بالضغط على الزر أدناه:</p>
+                <a href="https://wa.me/201554547362" class="whatsapp-btn" target="_blank">
+                    تواصل معنا على الواتساب
+                </a>
+                <div class="contact-info">
+                    <p><strong>رقم الواتساب:</strong> 01554547362</p>
+                    <p><strong>البريد الإلكتروني:</strong> ahemdgamal95@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div class="container page-container" id="products-page">
+        <div class="page-header">
+            <h1>جميع المنتجات</h1>
+        </div>
+        <div class="page-content">
+            <div class="category-products">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Electronics Page -->
+    <div class="container page-container" id="electronics-page">
+        <div class="page-header">
+            <h1>الإلكترونيات</h1>
+        </div>
+        <div class="page-content">
+            <div class="category-products">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Clothing Page -->
+    <div class="container page-container" id="clothing-page">
+        <div class="page-header">
+            <h1>الملابس</h1>
+        </div>
+        <div class="page-content">
+            <div class="category-products">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div class="container page-container" id="home-page">
+        <div class="page-header">
+            <h1>الأدوات المنزلية</h1>
+        </div>
+        <div class="page-content">
+            <div class="category-products">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sports Page -->
+    <div class="container page-container" id="sports-page">
+        <div class="page-header">
+            <h1>المنتجات الرياضية</h1>
+        </div>
+        <div class="page-content">
+            <div class="category-products">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Page -->
+    <div class="container page-container" id="games-page">
+        <div class="page-header">
+            <h1>الألعاب</h1>
+        </div>
+        <div class="page-content">
+            <div class="category-products">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ahmed Gamal Store</h3>
+                    <p>متجرك الإلكتروني الموثوق لجميع احتياجاتك. نقدم أفضل المنتجات بأفضل الأسعار.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#" class="footer-home-link">الرئيسية</a></li>
+                        <li><a href="#" class="footer-products-link">المنتجات</a></li>
+                        <li><a href="#" class="footer-about-link">من نحن</a></li>
+                        <li><a href="#" class="footer-contact-link">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>خدمة العملاء</h3>
+                    <ul>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشحن والتوصيل</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <div class="contact-info-footer">
+                        <p><i>📞</i> 01554547362</p>
+                        <p><i>✉️</i> ahemdgamal95@gmail.com</p>
+                        <p><i>📍</i> مصر</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 Ahmed Gamal Store</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات محاكاة لتخزين المستخدمين
+        let usersDatabase = JSON.parse(localStorage.getItem('usersDatabase')) || [
+            { id: 1, name: "أحمد جمال", email: "ahemdgamal95@gmail.com", password: "123456" },
+            { id: 2, name: "محمد أحمد", email: "test@example.com", password: "password" }
+        ];
+
+        // قاعدة بيانات المنتجات
+        const productsDatabase = {
+            electronics: [
+                { id: 1, name: "هاتف ذكي - أحدث موديل", price: "3,499 ج.م", description: "هاتف ذكي بشاشة 6.7 بوصة، كاميرا رباعية، ذاكرة 128 جيجابايت", image: "https://via.placeholder.com/250" },
+                { id: 2, name: "لابتوب للألعاب", price: "15,999 ج.م", description: "لابتوب للألعاب بمعالج i7، كارت شاشة RTX 3060، ذاكرة 16 جيجابايت", image: "https://via.placeholder.com/250" },
+                { id: 3, name: "سماعات لاسلكية", price: "899 ج.م", description: "سماعات لاسلكية بتقنية إلغاء الضوضاء، بطارية تعمل لمدة 20 ساعة", image: "https://via.placeholder.com/250" },
+                { id: 4, name: "ساعة ذكية", price: "1,299 ج.م", description: "ساعة ذكية بتقنيات تتبع اللياقة البدنية، مقاومة للماء، شاشة AMOLED", image: "https://via.placeholder.com/250" },
+                { id: 5, name: "تابلت", price: "2,499 ج.م", description: "تابلت بشاشة 10 بوصة، معالج ثماني النواة، ذاكرة 64 جيجابايت", image: "https://via.placeholder.com/250" },
+                { id: 6, name: "كاميرا رقمية", price: "4,999 ج.م", description: "كاميرا رقمية بدقة 24 ميجابكسل، زوم بصري 10x، تصوير فيديو 4K", image: "https://via.placeholder.com/250" }
+            ],
+            clothing: [
+                { id: 1, name: "تيشيرت قطني", price: "199 ج.م", description: "تيشيرت قطني عالي الجودة، مريح ومناسب لجميع الأوقات", image: "https://via.placeholder.com/250" },
+                { id: 2, name: "جينز", price: "399 ج.م", description: "جينز بأحدث الموديلات والألوان، مقاسات مختلفة", image: "https://via.placeholder.com/250" },
+                { id: 3, name: "جاكيت شتوي", price: "599 ج.م", description: "جاكيت شتوي دافئ ومقاوم للماء، بتصميم عصري", image: "https://via.placeholder.com/250" },
+                { id: 4, name: "فساتين سهرة", price: "899 ج.م", description: "فساتين سهرة بتصميمات راقية ومناسبات خاصة", image: "https://via.placeholder.com/250" }
+            ],
+            home: [
+                { id: 1, name: "طقم أدوات مطبخ", price: "799 ج.م", description: "طقم أدوات مطبخ متكامل من أفضل الخامات", image: "https://via.placeholder.com/250" },
+                { id: 2, name: "سجادة تركية", price: "1,299 ج.م", description: "سجادة تركية فاخرة بتصميمات شرقية راقية", image: "https://via.placeholder.com/250" },
+                { id: 3, name: "إبريق شاي", price: "299 ج.م", description: "إبريق شاي زجاجي مقاوم للحرارة، سعة 1.5 لتر", image: "https://via.placeholder.com/250" },
+                { id: 4, name: "مفرش طاولة", price: "199 ج.م", description: "مفرش طاولة قطني بتصميمات عصرية وجميلة", image: "https://via.placeholder.com/250" }
+            ],
+            sports: [
+                { id: 1, name: "كرة قدم", price: "299 ج.م", description: "كرة قدم رسمية بمقاسات واحجام مختلفة", image: "https://via.placeholder.com/250" },
+                { id: 2, name: "ملابس رياضية", price: "399 ج.م", description: "ملابس رياضية مريحة ومناسبة للتمارين", image: "https://via.placeholder.com/250" },
+                { id: 3, name: "حذاء رياضي", price: "599 ج.م", description: "حذاء رياضي مريح ومناسب للجري والتمارين", image: "https://via.placeholder.com/250" },
+                { id: 4, name: "معدات رياضية", price: "1,299 ج.م", description: "مجموعة معدات رياضية منزلية متكاملة", image: "https://via.placeholder.com/250" }
+            ],
+            games: [
+                { id: 1, name: "لعبة فيديو", price: "699 ج.م", description: "أحدث ألعاب الفيديو لأجهزة البلايستيشن والإكس بوكس", image: "https://via.placeholder.com/250" },
+                { id: 2, name: "لعبة أطفال", price: "199 ج.م", description: "ألعاب أطفال تعليمية وترفيهية آمنة", image: "https://via.placeholder.com/250" },
+                { id: 3, name: "ألعاب ذكاء", price: "299 ج.م", description: "ألعاب ذكاء وتحدي تنمي المهارات العقلية", image: "https://via.placeholder.com/250" },
+                { id: 4, name: "ألعاب لوحية", price: "399 ج.م", description: "ألعاب لوحية عائلية للترفيه والتسلية", image: "https://via.placeholder.com/250" }
+            ]
+        };
+
+        // تخزين حالة تسجيل الدخول
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        // عناصر DOM
+        const authSection = document.getElementById('auth-section');
+        const storeSection = document.getElementById('store-section');
+        const accessDenied = document.getElementById('access-denied');
+        const loginLink = document.getElementById('login-link');
+        const homeLink = document.getElementById('home-link');
+        const userInfo = document.getElementById('user-info');
+        const userName = document.getElementById('user-name');
+        const logoutBtn = document.getElementById('logout-btn');
+        const goToLoginBtn = document.getElementById('go-to-login');
+        
+        // عناصر الصفحات
+        const aboutPage = document.getElementById('about-page');
+        const contactPage = document.getElementById('contact-page');
+        const productsPage = document.getElementById('products-page');
+        const electronicsPage = document.getElementById('electronics-page');
+        const clothingPage = document.getElementById('clothing-page');
+        const homePage = document.getElementById('home-page');
+        const sportsPage = document.getElementById('sports-page');
+        const gamesPage = document.getElementById('games-page');
+        
+        // عناصر النماذج
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+        
+        // عناصر الرسائل
+        const loginError = document.getElementById('login-error');
+        const registerError = document.getElementById('register-error');
+        const registerSuccess = document.getElementById('register-success');
+        const forgotError = document.getElementById('forgot-error');
+        const forgotSuccess = document.getElementById('forgot-success');
+        
+        // عناصر التبويبات
+        const formTabs = document.querySelectorAll('.form-tab');
+        const forms = document.querySelectorAll('.form');
+        
+        // روابط التنقل
+        const forgotPasswordLink = document.getElementById('forgot-password-link');
+        const backToLoginLink = document.getElementById('back-to-login');
+        
+        // جميع صفحات الموقع
+        const allPages = [
+            authSection, storeSection, accessDenied, 
+            aboutPage, contactPage, productsPage,
+            electronicsPage, clothingPage, homePage, 
+            sportsPage, gamesPage
+        ];
+
+        // تهيئة الصفحة بناءً على حالة تسجيل الدخول
+        function initializePage() {
+            if (currentUser) {
+                // المستخدم مسجل الدخول
+                showStore();
+                updateUserInfo();
+            } else {
+                // المستخدم غير مسجل الدخول
+                showAccessDenied();
+            }
+        }
+
+        // إخفاء جميع الصفحات
+        function hideAllPages() {
+            allPages.forEach(page => {
+                if (page) page.style.display = 'none';
+            });
+        }
+
+        // عرض المتجر للمستخدم المسجل
+        function showStore() {
+            hideAllPages();
+            storeSection.style.display = 'block';
+        }
+
+        // عرض رسالة الوصول المرفوض
+        function showAccessDenied() {
+            hideAllPages();
+            accessDenied.style.display = 'block';
+        }
+
+        // عرض نموذج تسجيل الدخول
+        function showLoginForm() {
+            hideAllPages();
+            authSection.style.display = 'block';
+            
+            // إظهار نموذج تسجيل الدخول
+            forms.forEach(form => form.classList.remove('active'));
+            document.getElementById('login-form').classList.add('active');
+            
+            // تحديث التبويبات
+            formTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === 'login') {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // مسح الرسائل
+            clearMessages();
+        }
+
+        // عرض صفحة من نحن
+        function showAboutPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            aboutPage.style.display = 'block';
+        }
+
+        // عرض صفحة اتصل بنا
+        function showContactPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            contactPage.style.display = 'block';
+        }
+
+        // عرض صفحة المنتجات
+        function showProductsPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            productsPage.style.display = 'block';
+            displayAllProducts();
+        }
+
+        // عرض صفحة الإلكترونيات
+        function showElectronicsPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            electronicsPage.style.display = 'block';
+            displayCategoryProducts('electronics');
+        }
+
+        // عرض صفحة الملابس
+        function showClothingPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            clothingPage.style.display = 'block';
+            displayCategoryProducts('clothing');
+        }
+
+        // عرض صفحة الأدوات المنزلية
+        function showHomePage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            homePage.style.display = 'block';
+            displayCategoryProducts('home');
+        }
+
+        // عرض صفحة الرياضية
+        function showSportsPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            sportsPage.style.display = 'block';
+            displayCategoryProducts('sports');
+        }
+
+        // عرض صفحة الألعاب
+        function showGamesPage() {
+            if (!currentUser) {
+                showAccessDenied();
+                return;
+            }
+            hideAllPages();
+            gamesPage.style.display = 'block';
+            displayCategoryProducts('games');
+        }
+
+        // عرض جميع المنتجات
+        function displayAllProducts() {
+            const container = productsPage.querySelector('.category-products');
+            container.innerHTML = '';
+            
+            Object.keys(productsDatabase).forEach(category => {
+                productsDatabase[category].forEach(product => {
+                    const productCard = createProductCard(product);
+                    container.appendChild(productCard);
+                });
+            });
+        }
+
+        // عرض منتجات فئة محددة
+        function displayCategoryProducts(category) {
+            const container = document.getElementById(`${category}-page`).querySelector('.category-products');
+            container.innerHTML = '';
+            
+            productsDatabase[category].forEach(product => {
+                const productCard = createProductCard(product);
+                container.appendChild(productCard);
+            });
+        }
+
+        // إنشاء بطاقة منتج
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">${product.price}</div>
+                    <p class="product-description">${product.description}</p>
+                    <button class="add-to-cart">أضف إلى السلة</button>
+                </div>
+            `;
+            
+            // إضافة حدث النقر على زر إضافة إلى السلة
+            const addToCartBtn = card.querySelector('.add-to-cart');
+            addToCartBtn.addEventListener('click', function() {
+                const productTitle = this.parentElement.querySelector('.product-title').textContent;
+                alert(`تمت إضافة ${productTitle} إلى سلة التسوق`);
+            });
+            
+            return card;
+        }
+
+        // تحديث معلومات المستخدم في الشريط العلوي
+        function updateUserInfo() {
+            if (currentUser) {
+                loginLink.style.display = 'none';
+                userInfo.style.display = 'flex';
+                userName.textContent = currentUser.name;
+            } else {
+                loginLink.style.display = 'block';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        // تسجيل الدخول
+        function loginUser(email, password) {
+            const user = usersDatabase.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showStore();
+                updateUserInfo();
+                return true;
+            }
+            return false;
+        }
+
+        // تسجيل الخروج
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showAccessDenied();
+            updateUserInfo();
+        }
+
+        // تبديل التبويبات
+        formTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // تحديد التبويب النشط
+                formTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // إظهار النموذج المطلوب
+                forms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `${tabId}-form`) {
+                        form.classList.add('active');
+                    }
+                });
+                
+                // مسح الرسائل
+                clearMessages();
+            });
+        });
+
+        // معالجة نموذج تسجيل الدخول
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (loginUser(email, password)) {
+                // تسجيل الدخول ناجح
+                showMessage(loginError, 'success', 'تم تسجيل الدخول بنجاح! يتم توجيهك الآن...');
+            } else {
+                // فشل تسجيل الدخول
+                showMessage(loginError, 'error', 'البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى أو إنشاء حساب جديد.');
+            }
+        });
+
+        // معالجة نموذج إنشاء حساب
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // التحقق من تطابق كلمات المرور
+            if (password !== confirmPassword) {
+                showMessage(registerError, 'error', 'كلمات المرور غير متطابقة. يرجى المحاولة مرة أخرى.');
+                return;
+            }
+            
+            // التحقق من طول كلمة المرور
+            if (password.length < 6) {
+                showMessage(registerError, 'error', 'يجب أن تكون كلمة المرور مكونة من 6 أحرف على الأقل.');
+                return;
+            }
+            
+            // التحقق من عدم وجود حساب بنفس البريد الإلكتروني
+            const existingUser = usersDatabase.find(u => u.email === email);
+            if (existingUser) {
+                showMessage(registerError, 'error', 'هذا البريد الإلكتروني مسجل بالفعل. يرجى استخدام بريد إلكتروني آخر.');
+                return;
+            }
+            
+            // إنشاء حساب جديد
+            const newUser = {
+                id: usersDatabase.length + 1,
+                name: name,
+                email: email,
+                password: password
+            };
+            
+            usersDatabase.push(newUser);
+            localStorage.setItem('usersDatabase', JSON.stringify(usersDatabase));
+            
+            // إظهار رسالة النجاح
+            showMessage(registerSuccess, 'success', 'تم إنشاء حسابك بنجاح! يتم توجيهك إلى صفحة تسجيل الدخول...');
+            
+            // إعادة تعيين النموذج
+            registerForm.reset();
+            
+            // الانتقال إلى صفحة تسجيل الدخول بعد تأخير
+            setTimeout(() => {
+                formTabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="login"]').classList.add('active');
+                
+                forms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === 'login-form') {
+                        form.classList.add('active');
+                    }
+                });
+                
+                // تعيين البريد الإلكتروني في نموذج تسجيل الدخول
+                document.getElementById('login-email').value = email;
+                
+                // مسح الرسائل
+                clearMessages();
+            }, 2000);
+        });
+
+        // معالجة نموذج استعادة كلمة المرور
+        forgotPasswordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value;
+            
+            // التحقق من وجود البريد الإلكتروني في قاعدة البيانات
+            const user = usersDatabase.find(u => u.email === email);
+            
+            if (user) {
+                // إظهار رسالة نجاح (في الواقع، سيتم إرسال بريد إلكتروني)
+                showMessage(forgotSuccess, 'success', 'تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.');
+                forgotPasswordForm.reset();
+            } else {
+                // إظهار رسالة خطأ
+                showMessage(forgotError, 'error', 'هذا البريد الإلكتروني غير مسجل. يرجى التحقق من البريد الإلكتروني أو إنشاء حساب جديد.');
+            }
+        });
+
+        // التنقل إلى صفحة استعادة كلمة المرور
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // إخفاء جميع النماذج
+            forms.forEach(form => form.classList.remove('active'));
+            
+            // إظهار نموذج استعادة كلمة المرور
+            document.getElementById('forgot-password-form').classList.add('active');
+            
+            // تحديث التبويبات
+            formTabs.forEach(tab => tab.classList.remove('active'));
+            
+            // مسح الرسائل
+            clearMessages();
+        });
+
+        // العودة إلى تسجيل الدخول من صفحة استعادة كلمة المرور
+        backToLoginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // إخفاء جميع النماذج
+            forms.forEach(form => form.classList.remove('active'));
+            
+            // إظهار نموذج تسجيل الدخول
+            document.getElementById('login-form').classList.add('active');
+            
+            // تحديث التبويبات
+            formTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === 'login') {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // مسح الرسائل
+            clearMessages();
+        });
+
+        // عرض صفحة المتجر عند النقر على الرابط الرئيسية
+        homeLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (currentUser) {
+                showStore();
+            } else {
+                showAccessDenied();
+            }
+        });
+
+        // عرض صفحة تسجيل الدخول عند النقر على رابط تسجيل الدخول
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        // الذهاب إلى تسجيل الدخول من صفحة الوصول المرفوض
+        goToLoginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            logoutUser();
+        });
+
+        // إضافة أحداث النقر على التصنيفات
+        document.querySelectorAll('.category').forEach(category => {
+            category.addEventListener('click', function() {
+                const categoryType = this.getAttribute('data-category');
+                switch(categoryType) {
+                    case 'electronics':
+                        showElectronicsPage();
+                        break;
+                    case 'clothing':
+                        showClothingPage();
+                        break;
+                    case 'home':
+                        showHomePage();
+                        break;
+                    case 'sports':
+                        showSportsPage();
+                        break;
+                    case 'games':
+                        showGamesPage();
+                        break;
+                }
+            });
+        });
+
+        // إضافة أحداث النقر على الروابط في الهيدر
+        document.getElementById('about-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAboutPage();
+        });
+
+        document.getElementById('contact-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showContactPage();
+        });
+
+        document.getElementById('products-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showProductsPage();
+        });
+
+        // إضافة أحداث النقر على الروابط في الفوتر
+        document.querySelectorAll('.footer-home-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (currentUser) {
+                    showStore();
+                } else {
+                    showAccessDenied();
+                }
+            });
+        });
+
+        document.querySelectorAll('.footer-products-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showProductsPage();
+            });
+        });
+
+        document.querySelectorAll('.footer-about-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAboutPage();
+            });
+        });
+
+        document.querySelectorAll('.footer-contact-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showContactPage();
+            });
+        });
+
+        // وظيفة مساعدة لعرض الرسائل
+        function showMessage(element, type, text) {
+            element.textContent = text;
+            element.className = 'message';
+            element.classList.add(type);
+            element.style.display = 'block';
+        }
+
+        // وظيفة مساعدة لمسح جميع الرسائل
+        function clearMessages() {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(message => {
+                message.style.display = 'none';
+            });
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.onload = initializePage;
+    </script>
+</body>
+</html>
